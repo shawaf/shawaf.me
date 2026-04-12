@@ -73,7 +73,7 @@ const Home = () => {
 
               <div className="space-y-4">
                 <h1 className="text-balance text-4xl font-semibold leading-tight xl:text-6xl">
-                  Mohamed Elshawaf <span className="text-accent">builds</span> developer-first experiences.
+                  Mohamed Elshawaf <span className="text-accent">builds</span> top-notch software.
                 </h1>
                 <p className="max-w-2xl text-lg text-muted-foreground">
                   Software engineer with 10+ years designing systems that scale gracefully. I blend product thinking, clear
