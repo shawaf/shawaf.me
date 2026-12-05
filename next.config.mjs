@@ -6,6 +6,9 @@ const __dirname = dirname(__filename);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    async rewrites() {
+        return { beforeFiles: [{ source: '/', destination: '/home.html' }] };
+    },
     webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
         config.resolve.alias['@'] = resolve(__dirname);
         return config;
