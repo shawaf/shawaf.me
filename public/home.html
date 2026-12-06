@@ -6,7 +6,7 @@
 <title>Mohamed Elshawaf · Software Engineer, EM, TL</title>
 <meta name="description" content="Mohamed Elshawaf, software engineer, engineering manager and tech lead in Cairo. Founding engineer at Oncoustics. Meet him and the apps he built.">
 <meta property="og:title" content="Mohamed Elshawaf">
-<meta property="og:description" content="Say hi to Mo and tap through the apps he built.">
+<meta property="og:description" content="Say hi to Mohamed and tap through the apps he built.">
 <meta property="og:image" content="https://www.shawaf.me/av/og.jpg">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit}
 .who em{font-style:normal;font-size:14px;font-weight:600;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;margin-top:6px}
 .who em i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
-.rig{position:absolute;left:-6%;top:4%;width:110%;aspect-ratio:1;transform-origin:60% 100%;animation:sway 6s ease-in-out infinite}
+.rig{position:absolute;left:5%;top:9%;width:94%;aspect-ratio:1;transform-origin:60% 100%;animation:sway 6s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-1.2deg) scale(1.008)}65%{transform:rotate(1deg) scale(1.012)}}
 .rig img{position:absolute;display:block;max-width:none}
 .av-body{inset:0;width:100%;height:100%}
@@ -212,7 +212,7 @@ const APPS=[
  {k:'rass',n:'Rasseeny',t:"Your child's academic advisor",u:'https://rasseeny.com',m:['Web','Arabic and English'],d:'Parents in Egypt tell an AI advisor their budget and area, and get schools and curricula that actually fit.'},
  {k:'lab',n:'Lab2Space',t:'Experiment in your lab. Launch to space.',u:'https://lab2space.com',m:['Web'],d:'Builders share projects as public missions that move from idea to launch, gather feedback and find the collaborators they are missing.'},
  {k:'speak',n:'SpeakSure',t:'Speak with confidence',u:'https://speaksure.app',m:['Android · Web','Arabic speakers first'],d:'A voice-first AI English tutor that hears what you actually said, corrects pronunciation and grammar in real time, and moves you up the CEFR levels.'},
- {k:'tiller',n:'TillerDeck',t:'One deck to steer many AI agents',m:['Developer tool'],d:'A command deck for running a team of AI coding agents: hand out the work, review every slice, and settle the results from one inbox.'},
+ {k:'tiller',n:'TillerDeck',t:'Every project you build with AI, on one deck',m:['Desktop · macOS, Windows, Linux','Claude Code · Codex','Waitlist open'],d:'Agent apps run your agents. TillerDeck runs your projects: what changed since you last looked, what to do next, and the right agent, account and skills to do it. Each thread gets its own git worktree and keeps running after you close the window.'},
  {k:'fg',n:'FinancialGuru',t:"Know what's left before the month does",u:'https://financialguru-web.vercel.app',m:['iPhone','Arabic and English'],d:'An AI money app for Egypt that reads receipts, bank SMS and voice notes, then tells you what is safe to spend until payday.'}
 ];
 
@@ -228,14 +228,14 @@ const P={
    <span>2018 to 2025</span><div><b>Lead Software Engineer, Oncoustics</b><br><small>Founding engineer · prototype to 3+ continents · HIPAA</small></div>
    <span>2022 to 2023</span><div><b>Lead Mobile Engineer, Shahry</b><br><small>Cairo · buy now, pay later · 100K+ downloads</small></div>
    <span>2020 to 2021</span><div><b>Lead Mobile Engineer, Hakbah</b><br><small>Riyadh, remote · PM for the pre-seed milestones</small></div>
-   <span>2017 to 2020</span><div><b>Senior Mobile Developer, Waqood Tech</b><br><small>Jeddah · 7 apps incl. Abshar (10M+ downloads)</small></div>
+   <span>2017 to 2020</span><div><b>Senior Mobile Developer, Waqood Tech</b><br><small>Jeddah · 7 apps for government and enterprise</small></div>
    <span>2014 to 2016</span><div><b>Sdot Media and Hindawi</b><br><small>Toronto and Cairo · first mobile apps</small></div>
   </div>
   <div class="tags"><span>Engineering management</span><span>Kotlin · Android</span><span>Flutter · iOS</span><span>Node.js · NestJS</span><span>MongoDB</span><span>AWS · GCP</span><span>CI/CD</span><span>HIPAA</span></div>
   <h3 style="margin-top:18px">Latest writing</h3>
   <div class="reads">${READS.map(([t,d,u])=>`<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span></a>`).join('')}</div></div>`,
  work:()=>`<div class="panel" style="padding:12px"><div class="phone">
-   <div class="status"><span>9:41</span><span>Mo's apps</span></div>
+   <div class="status"><span>9:41</span><span>Mohamed's apps</span></div>
    <div class="grid">${APPS.map((a,i)=>`<button class="ico" data-i="${i}" aria-label="Open ${esc(a.n)}">${icon(a.k)}<span>${esc(a.n)}</span></button>`).join('')}</div>
    <div class="dock"><a href="https://github.com/shawaf" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="https://www.linkedin.com/in/melshawaf/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://medium.com/@mohamedelshawaf" target="_blank" rel="noopener" aria-label="Medium">M</a></div>
    <div class="sheet" hidden></div>
@@ -247,7 +247,7 @@ const P={
   <div class="role"><span>Aug 2018 to Sep 2025</span><div><b>Lead Software Engineer, Oncoustics</b><small>Toronto, remote</small><ul><li>Built the first prototype that won early investor funding</li><li>Scaled to a platform with hospitals on 3+ continents; led HIPAA compliance</li><li>Built and managed the engineering team in Egypt; Android CI/CD</li></ul></div></div>
   <div class="role"><span>Jan 2022 to Jan 2023</span><div><b>Lead Mobile Engineer, Shahry</b><small>Cairo</small><ul><li>BNPL features behind 100K+ downloads</li><li>OCR, face liveness and Bluetooth authentication; UI redesign</li></ul></div></div>
   <div class="role"><span>Nov 2020 to Nov 2021</span><div><b>Lead Mobile Engineer, Hakbah</b><small>Riyadh, remote</small><ul><li>PM for 6 months: two milestones that secured the pre-seed round</li><li>Rebuilt the Android app on MVVM; moved the team to Agile</li></ul></div></div>
-  <div class="role"><span>May 2017 to Oct 2020</span><div><b>Senior Mobile Developer, Waqood Tech</b><small>Jeddah</small><ul><li>7 apps for government and enterprise, including Abshar (10M+ downloads)</li></ul></div></div>
+  <div class="role"><span>May 2017 to Oct 2020</span><div><b>Senior Mobile Developer, Waqood Tech</b><small>Jeddah</small><ul><li>7 production apps for government and enterprise clients</li></ul></div></div>
   <div class="role"><span>2014 to 2016</span><div><b>Sdot Media · Hindawi Foundation</b><small>Toronto · Cairo</small><ul><li>Consumer apps for Canadian and US clients; a Windows Phone magazine app</li></ul></div></div>
   <h4>Skills</h4>
   <div class="tags"><span>Kotlin · Java</span><span>TypeScript · Python</span><span>Android · Jetpack</span><span>Flutter · iOS</span><span>Node.js · NestJS</span><span>MongoDB</span><span>AWS · GCP · Docker</span><span>CI/CD</span><span>ML data pipelines</span><span>HIPAA</span><span>Hiring · roadmaps</span></div>
@@ -265,8 +265,8 @@ const P={
 };
 
 const S={
- hello:{mo:['<b>Hi, I\'m Mo.</b>','I\'m a software engineering manager in Cairo. For over ten years I\'ve built healthcare, fintech and e-commerce products, from the app in your hand to the cloud behind it.','What would you like to know?']},
- about:{you:'Tell me about you',mo:['I\'m the founding engineer at <b>Oncoustics</b>, an AI ultrasound diagnostics company. I built its first prototype in 2018 and now manage its engineering team.','Before that I shipped fintech apps in Cairo and Riyadh, and seven apps in Jeddah, including Abshar with 10M+ downloads.'],panel:'about'},
+ hello:{mo:['<b>Hi, I\'m Mohamed Elshawaf.</b>','I\'m a software engineering manager in Cairo. For over ten years I\'ve built healthcare, fintech and e-commerce products, from the app in your hand to the cloud behind it.','What would you like to know?']},
+ about:{you:'Tell me about you',mo:['I\'m the founding engineer at <b>Oncoustics</b>, an AI ultrasound diagnostics company. I built its first prototype in 2018 and now manage its engineering team.','Before that I shipped fintech apps in Cairo and Riyadh, and seven apps for government and enterprise clients in Jeddah.'],panel:'about'},
  work:{you:'What have you built?',mo:['Here\'s my home screen. Every app on it is something I built and shipped.','Tap one to open it.'],panel:'work'},
  cv:{you:'Can I see your CV?',mo:['Sure. Here\'s the short version, updated for 2026.'],panel:'cv'},
  contact:{you:'How can I reach you?',mo:['Easy. Email is fastest.'],panel:'contact',wave:1}
