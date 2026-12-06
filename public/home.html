@@ -142,20 +142,39 @@ button{font:inherit;color:inherit}
  .chip{flex:none}
 }
 @media(max-width:480px){.grid{gap:14px 4px}.ico span{font-size:11.5px;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}.panel{padding:16px}.phone{padding:16px 10px 10px}.msg{font-size:16px}}
+.avfly{position:relative;flex:none;will-change:transform}
+.mini{display:none}
+@media(max-width:860px){
+ html{scroll-padding-top:72px}
+ .mini{display:block;position:fixed;z-index:30;top:0;left:0;right:0;padding-top:env(safe-area-inset-top);color:#fff;visibility:hidden;pointer-events:none}
+ .mini::before{content:"";position:absolute;inset:0;background:var(--stage);box-shadow:0 6px 18px rgba(8,14,90,.25);opacity:0;transform:translateY(-30%);transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1)}
+ .mini.on{visibility:visible;pointer-events:auto}
+ .mini.on::before{opacity:1;transform:none}
+ .mini-in{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:60px;padding:0 16px;background:none;border:0;text-align:left;cursor:pointer}
+ .mini-av{width:40px;height:40px;flex:none;position:relative}
+ .mini-av .avatar{position:absolute;left:0;top:0;width:190px!important;transform-origin:0 0;animation:none;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+ .mini-t{opacity:0;transform:translateY(-4px);transition:opacity .25s .05s,transform .25s .05s}
+ .mini.on .mini-t{opacity:1;transform:none}
+ .mini-t{display:flex;flex-direction:column;line-height:1.2}
+ .mini-t b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+ .mini-t small{font-size:12.5px;opacity:.85;display:flex;align-items:center;gap:6px}
+ .mini-t small i{width:7px;height:7px;border-radius:50%;background:#3ddc84}
+}
 @media(prefers-reduced-motion:reduce){.chat{scroll-behavior:auto}.avatar,.head,.body{animation:none}}
 </style>
 </head>
 <body>
+<header class="mini" id="mini" aria-hidden="true"><button class="mini-in" id="miniTop" tabindex="-1" aria-label="Back to top"><span class="mini-av" id="miniAv"></span><span class="mini-t"><b>Mohamed Elshawaf</b><small><i></i>Open to new products</small></span></button></header>
 <div class="app">
   <section class="stage" aria-label="Illustration of Mohamed">
     <div class="logo">shawaf.me</div>
-    <div class="avatar"><div id="mo" class="rig" role="img" aria-label="3D avatar of Mohamed waving, wearing sunglasses and a black and white raglan t-shirt">
+    <div class="avfly" id="avfly"><div class="avatar"><div id="mo" class="rig" role="img" aria-label="3D avatar of Mohamed waving, wearing sunglasses and a black and white raglan t-shirt">
         <img class="av-body" src="/av/body.webp" alt="" width="1254" height="1254">
         <img class="av-arm" src="/av/arm.webp" alt="" width="441" height="580">
         <i class="av-mouth"></i>
       </div>
 
-</div>
+</div></div>
     <div class="who"><b>Mohamed Elshawaf</b><span>Software Engineer &nbsp;|&nbsp; EM &nbsp;|&nbsp; TL</span><em><i></i>Open to new products</em></div>
   </section>
   <section class="side" aria-label="Conversation with Mohamed">
@@ -346,5 +365,37 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if
  <div class="pdfbar"><b>Mohamed Elshawaf · CV 2026</b><a class="chip" href="/resume.pdf" download="Mohamed_Elshawaf_CV_2026.pdf">Download PDF ↓</a><button class="back" type="button" aria-label="Close">×</button></div>
  <div class="pages"><img src="/cv/p1.webp" alt="CV page 1" width="935" height="1210" loading="lazy"><img src="/cv/p2.webp" alt="CV page 2" width="935" height="1210" loading="lazy"><img src="/cv/p3.webp" alt="CV page 3" width="935" height="1210" loading="lazy"></div>
 </dialog>
+<script>
+{
+// mobile: as you scroll, the big avatar shrinks and glides into a chat-style header, and back on the way up
+const fly=document.getElementById('avfly'),mini=document.getElementById('mini'),slot=document.getElementById('miniAv'),top=document.getElementById('miniTop');
+const mq=matchMedia('(max-width:860px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const clone=fly.querySelector('.avatar').cloneNode(true);clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+clone.querySelector('.rig')?.classList.add('ready');clone.setAttribute('aria-hidden','true');slot.appendChild(clone);
+let base=null,raf=0;
+const measure=()=>{fly.style.transform='';const r=fly.getBoundingClientRect(),y=scrollY;
+  const T={x:16+20,y:(parseFloat(getComputedStyle(mini).paddingTop)||0)+30};
+  base={cx:r.left+r.width/2,cy:r.top+y+r.height/2,w:r.width,T};
+  clone.style.transform=`scale(${40/190})`;};
+const frame=()=>{raf=0;
+  if(!mq.matches){fly.style.transform='';fly.style.opacity='';mini.classList.remove('on');return}
+  if(!base)measure();
+  const {cx,cy,w,T}=base,D=Math.max(1,cy-T.y),p=Math.min(1,Math.max(0,scrollY/D));
+  const e=still.matches?(p>=1?1:0):p*p*(3-2*p);
+  const s=1+(40/w-1)*e;
+  const ny=cy-scrollY;
+  fly.style.transform=e?`translate(${(T.x-cx)*e}px,${(T.y+(ny-T.y)*(1-e))-ny}px) scale(${s})`:'';
+  const on=p>=1;mini.classList.toggle('on',on);fly.style.opacity=on?'0':'';
+  mini.setAttribute('aria-hidden',on?'false':'true');top.tabIndex=on?0:-1;
+};
+const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+addEventListener('scroll',ask,{passive:true});
+addEventListener('resize',()=>{base=null;ask()});
+mq.addEventListener?.('change',()=>{base=null;ask()});
+addEventListener('load',()=>{base=null;ask()});
+top.addEventListener('click',()=>scrollTo({top:0,behavior:still.matches?'auto':'smooth'}));
+ask();
+}
+</script>
 </body>
 </html>
