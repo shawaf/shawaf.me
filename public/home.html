@@ -143,7 +143,8 @@ button{font:inherit;color:inherit}
  .app{grid-template-rows:auto}
  .side{height:auto;min-height:50svh;overflow:visible}
  .chat{overflow:visible}
- .chips{position:sticky;bottom:0;background:var(--bg);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .bottom{position:sticky;bottom:0;background:var(--bg);z-index:5}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;min-height:0}
  .chip{flex:none}
 }
 @media(max-width:480px){.grid{gap:14px 4px}.ico span{font-size:11.5px;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}.panel{padding:16px}.phone{padding:16px 10px 10px}.msg{font-size:16px}}
@@ -184,7 +185,8 @@ button{font:inherit;color:inherit}
   </section>
   <section class="side" aria-label="Conversation with Mohamed">
     <div class="chat" id="chat" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
+    <div class="bottom"><div class="chips" id="chips"></div>
+    <form class="ask" id="ask" autocomplete="off"><input id="askq" name="q" maxlength="300" placeholder="Ask me anything…" aria-label="Ask Mohamed anything"><button type="submit" aria-label="Send">↑</button></form></div>
   </section>
 </div>
 
@@ -248,8 +250,9 @@ const READS=[
  ['Automation will force you to understand your system','Jan 2026','https://medium.com/@mohamedelshawaf/automation-will-force-you-to-understand-your-system-whether-you-want-to-or-not-0331d977912d']
 ];
 const P={
- about:()=>`<div class="panel"><h3>12 years of shipping</h3>
-  <div class="tl">
+ about:()=>`<div class="panel"><h3>12 years, 7 levels</h3>
+  <div class="lvl" data-lvl></div>
+  <div class="tl tl-classic">
    <span>2025 to now</span><div><b>Software Engineering Manager, Oncoustics</b><br><small>Toronto, remote · AI ultrasound diagnostics</small></div>
    <span>2018 to 2025</span><div><b>Lead Software Engineer, Oncoustics</b><br><small>Founding engineer · prototype to 3+ continents · HIPAA</small></div>
    <span>2022 to 2023</span><div><b>Lead Mobile Engineer, Shahry</b><br><small>Cairo · buy now, pay later · 100K+ downloads</small></div>
@@ -306,7 +309,7 @@ const P={
 
 const S={
  hello:{mo:['<b>Hi, I\'m Mohamed Elshawaf.</b>','I\'m a software engineering manager in Cairo. For over ten years I\'ve built healthcare, fintech and e-commerce products, from the app in your hand to the cloud behind it.','What would you like to know?']},
- about:{you:'Tell me about you',mo:['I\'m the founding engineer at <b>Oncoustics</b>, an AI ultrasound diagnostics company. I built its first prototype in 2018 and now manage its engineering team.','Alongside Oncoustics I also led mobile at two fintechs, Shahry in Cairo and Hakbah in Riyadh. Before all that, I shipped seven apps for government and enterprise clients in Jeddah.'],panel:'about'},
+ about:{you:'Tell me about you',mo:['I\'m the founding engineer at <b>Oncoustics</b>. I built its first AI ultrasound prototype in 2018, and today I run its engineering team.','Alongside Oncoustics I also led mobile at two fintechs, Shahry in Cairo and Hakbah in Riyadh. Before all that, I shipped seven apps in Jeddah.','Here\'s my career as a game. Press <b>Next level</b> and play through it.'],panel:'about'},
  more:{you:'Tell me more about you',mo:['Sure. Here\'s how I like to work, and a bit of background.'],panel:'more'},
  work:{you:'What have you built?',mo:['Here\'s my home screen. Every app on it is something I built and shipped.','Tap one to open it.'],panel:'work'},
  cv:{you:'Can I see your CV?',mo:['Sure. Here\'s the short version, updated for 2026.'],panel:'cv'},
@@ -336,8 +339,9 @@ const renderChips=()=>{
 };
 const bindPhone=p=>{
   const sheet=p.querySelector('.sheet'),ph=p.querySelector('.phone');
-  p.querySelectorAll('.ico').forEach(b=>b.addEventListener('click',()=>{
+  p.querySelectorAll('.ico').forEach(b=>b.addEventListener('click',async()=>{
     const a=APPS[+b.dataset.i];
+    if(window.__moLaunch){if(ph.dataset.launching)return;ph.dataset.launching=1;try{await window.__moLaunch(a,b,ph)}catch(e){}delete ph.dataset.launching}
     const r=b.getBoundingClientRect(),pr=ph.getBoundingClientRect();
     sheet.style.transformOrigin=`${r.left-pr.left+r.width/2}px ${r.top-pr.top+r.height/2}px`;
     sheet.innerHTML=`<button class="back" type="button" aria-label="Close">×</button>
@@ -365,6 +369,7 @@ const run=async(k,quick)=>{
   for(const line of s.mo){if(quick)chat.insertAdjacentHTML('beforeend',`<div class="msg mo">${line}</div>`);else await say(line)}
   if(s.panel){chat.insertAdjacentHTML('beforeend',P[s.panel]());const p=chat.lastElementChild;seen.add(k);
     if(s.panel==='work')bindPhone(p);if(s.panel==='contact')bindCopy(p);if(s.panel==='cv')p.querySelector('.viewcv').onclick=openPdf;
+    if(window.__moPanel)try{window.__moPanel(s.panel,p)}catch(e){}
     if(narrow())p.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});else chat.scrollTop=Math.max(0,p.offsetTop-chat.offsetTop-120)}
   if(k!=='hello')try{history.replaceState(null,'','#'+k)}catch(e){}
   if(k!=='hello')setTimeout(wave,200);
@@ -372,6 +377,8 @@ const run=async(k,quick)=>{
 };
 chips.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)run(b.dataset.k)});
 
+window.__mo={say,wave,curious,S,LABEL,order,seen,chat,chips,mo,scroll,esc,APPS,icon,renderChips,narrow,calm,wait,EMAIL,isBusy:()=>busy,setBusy:v=>{busy=v}};
+document.dispatchEvent(new Event('mo:ready'));
 (async()=>{
   const h=location.hash.slice(1);
   await avReady;await wait(250);
@@ -418,5 +425,6 @@ top.addEventListener('click',()=>scrollTo({top:0,behavior:still.matches?'auto':'
 ask();
 }
 </script>
+<script src="/fun.js" defer></script>
 </body>
 </html>
