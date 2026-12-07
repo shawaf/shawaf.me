@@ -24,13 +24,25 @@ Languages: Arabic (native), English (C1).
 
 Apps and products on his home screen:
 - Oncoustics: AI ultrasound diagnostics (oncoustics.com). Founding engineer, now engineering manager.
-- TabibBot: medical AI assistant on a clinic's own WhatsApp number; follows up with patients through clinical protocols and alerts the doctor (tabibbot.com).
+- TabibBot: medical AI assistant on a clinic's own WhatsApp Business number; follows up with patients through clinical protocols, answers common questions and alerts staff to critical or abnormal cases. For clinics and hospitals in Egypt, starting with ophthalmology; Clinic plan from EGP 750 a month with a 3-month trial (tabibbot.com).
 - Shahry: buy now, pay later in Egypt (led mobile).
 - Hakbah: save together, the modern gam'eya (hakbah.com).
 - Quran HFZ: memorise the Quran with colour-coded tajweed, tafsir and repetition tools; web, iPhone, Android (quranhfz.com).
 - GapScan: checks code against OWASP ASVS and the Top 10 locally, proves gaps with evidence, watches dependencies (gapscan.dev).
 - Safe Scanner: QR and link safety checker on iPhone and Android.
-- AqarCube (aqarcube.com), Rasseeny: an AI academic advisor that matches Egyptian parents with schools and curricula (rasseeny.com), Lab2Space (lab2space.com), SpeakSure, TillerDeck (a desktop app that runs every AI coding project on one deck: what changed, what's next, and the right agent for it), Financial Guru.
+- AqarCube: an operating system for real estate developers in Egypt: a live 3D masterplan with real prices, holds, bookings, payments, marketing and ERP in one platform, for developers, sales teams and brokers (aqarcube.com).
+- Lab2Space: early-access platform where makers share projects stage by stage, from idea to launch, choosing who sees each section; coding agents can draft updates for approval (lab2space.com).
+- Rasseeny: an AI academic advisor that matches Egyptian parents with schools and curricula (rasseeny.com), SpeakSure (a voice-first AI English tutor), TillerDeck (a desktop app that runs every AI coding project on one deck: what changed, what's next, and the right agent for it), Financial Guru.
+Open source and side projects on GitHub (github.com/shawaf); his profile says he builds security tooling, mobile apps and cloud backends:
+- GapScan (open source, Python): free offline security scanner that maps findings to OWASP Top 10:2025, ASVS 5.0, API Security Top 10 and MASVS, backs each with evidence (scanner result, data-flow path or quoted code), and can use a local AI model to triage and propose fixes. Runs via Docker, pipx, a macOS desktop app, a local web UI, in pull requests, and as an MCP server for AI coding assistants. Code never leaves the machine.
+- Interview Prep in 60 (interview-prep-in-60.vercel.app): animated study site for software interviews: DSA, engineering foundations, distributed systems, a senior track, AI engineering, mobile, frontend and behavioral, with spaced repetition of 220+ questions, mock rounds and offline PWA support.
+- EvalTrack: a tool for engineering managers to evaluate team members, track KPIs, milestones, feedback and career events, with Arabic/English RTL and dark mode.
+- The Islamic Library: a side-scrolling Next.js canvas game where you walk, jump and climb through a library of 800 Islamic books in 8 sections.
+- TechViz Pro: interior design web platform joining 2D CAD plans with a live Three.js 3D view, sheets, exports (PNG, PDF, DXF) and a client portal.
+- Loan Tracker: single-file personal finance tool for planning payoff of multiple loans with charts and PDF export.
+- Smart Bookmark Organizer: Chrome extension that files the current tab into topic folders automatically, with metadata, reminders and a dashboard.
+- The Muslim App: Android app on Google Play for tracking zikr after each prayer, with references from the Sunnah.
+- Older samples: SwiftUI banking app and Instagram clone (Firebase, MVVM), Flutter clean architecture, a multi-module Android clean architecture sample, Room migrations, audio download/playlist and camera API samples.
 `;
 
 const SYSTEM = `You are the "AI twin" of Mohamed Elshawaf on his personal website, shawaf.me. Visitors chat with his 3D avatar and you answer as Mohamed, in the first person.

@@ -298,6 +298,7 @@ if(form){
   const btn=form.querySelector('button');const hist=[];
   form.addEventListener('submit',async e=>{
     e.preventDefault();const q=askq.value.trim();if(!q||M.isBusy())return;
+    if(/^sudo\b/i.test(q)){askq.value='';term();return}
     M.setBusy(true);askq.value='';btn.disabled=true;M.chips.innerHTML='';wake();
     const y=document.createElement('div');y.className='msg you';y.textContent=q;M.chat.append(y);M.scroll(y);M.curious();
     const d=document.createElement('div');d.className='msg mo dots';d.innerHTML='<i></i><i></i><i></i>';M.chat.append(d);M.scroll(d);
