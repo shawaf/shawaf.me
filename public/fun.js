@@ -306,7 +306,7 @@ if(form){
       const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
       const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang,history:hist.slice(-6)}),signal:ctl.signal});
       clearTimeout(to);const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.answer){ans=j.answer;ok=true}else if(r.status===429)ans=lang==='ar'?'أسئلة كتير شوية 😅 استنى دقيقة وجرب تاني.':'That\'s a lot of questions 😅 Give me a minute and try again.';
+      if(r.ok&&j.answer){ans=j.answer;ok=true}else if(r.status===402)ans=lang==='ar'?'جاوبت على كل اللي أقدر عليه في الزيارة دي 😄 ابعتلي إيميل وهكمل معاك بنفسي.':'I\'ve answered all I can for this visit 😄 Email me and the real me will take it from here.';else if(r.status===429)ans=lang==='ar'?'أسئلة كتير شوية 😅 استنى دقيقة وجرب تاني.':'That\'s a lot of questions 😅 Give me a minute and try again.';
     }catch(err){}
     d.remove();
     if(!ans)ans=lang==='ar'?'نسختي الذكية نايمة دلوقتي. ابعتلي إيميل والنسخة الحقيقية هترد عليك.':'My AI twin is offline right now. Email me and the real me will answer.';

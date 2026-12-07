@@ -59,6 +59,37 @@ const limited = (ip) => {
   return false;
 };
 
+// Spending cap: at most $0.20 of Claude usage per visitor session, counted per session cookie and per IP.
+// Claude Haiku 5.5 prices for prompts under 100K tokens, in dollars per token.
+const MODEL = "claude-haiku-5-5";
+const MAX_TOKENS = 400;
+const PRICE = { input: 0.1e-6, output: 0.5e-6, cacheWrite: 0.125e-6, cacheRead: 0.01e-6 };
+const CAP = 0.2;
+const SESSION_MS = 86_400_000;
+const spend = new Map(); // key -> { usd, since }
+const spent = (key) => {
+  const entry = spend.get(key);
+  if (!entry || Date.now() - entry.since > SESSION_MS) return 0;
+  return entry.usd;
+};
+const addSpend = (key, usd) => {
+  const entry = spend.get(key);
+  if (!entry || Date.now() - entry.since > SESSION_MS) spend.set(key, { usd, since: Date.now() });
+  else entry.usd += usd;
+  if (spend.size > 10000) spend.delete(spend.keys().next().value);
+};
+const costOf = (u) =>
+  (u?.input_tokens || 0) * PRICE.input +
+  (u?.output_tokens || 0) * PRICE.output +
+  (u?.cache_creation_input_tokens || 0) * PRICE.cacheWrite +
+  (u?.cache_read_input_tokens || 0) * PRICE.cacheRead;
+// The most one question can cost: about 6K prompt tokens (system, facts, history) plus the output cap.
+const WORST = 6000 * PRICE.cacheWrite + MAX_TOKENS * PRICE.output;
+const sessionOf = (req) => {
+  const m = /(?:^|;\s*)mo_sid=([a-z0-9]{16,40})/.exec(req.headers.get("cookie") || "");
+  return m ? { id: m[1], fresh: false } : { id: crypto.randomUUID().replace(/-/g, ""), fresh: true };
+};
+
 const clip = (s, n) => String(s || "").slice(0, n);
 
 export async function POST(req) {
@@ -66,16 +97,23 @@ export async function POST(req) {
     return Response.json({ error: "not_configured" }, { status: 503 });
   }
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "anon";
-  if (limited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
+  const sid = sessionOf(req);
+  const headers = sid.fresh
+    ? { "set-cookie": `mo_sid=${sid.id}; Path=/api/ask; Max-Age=86400; HttpOnly; Secure; SameSite=Lax` }
+    : {};
+  const reply = (data, status = 200) => Response.json(data, { status, headers });
+  const keys = ["s:" + sid.id, "ip:" + ip];
+  if (keys.some((k) => spent(k) + WORST > CAP)) return reply({ error: "cap_reached" }, 402);
+  if (limited(ip)) return reply({ error: "rate_limited" }, 429);
 
   let body;
   try {
     body = await req.json();
   } catch {
-    return Response.json({ error: "bad_request" }, { status: 400 });
+    return reply({ error: "bad_request" }, 400);
   }
   const q = clip(body?.q, 300).trim();
-  if (!q) return Response.json({ error: "empty" }, { status: 400 });
+  if (!q) return reply({ error: "empty" }, 400);
 
   const messages = [];
   for (const turn of Array.isArray(body?.history) ? body.history.slice(-6) : []) {
@@ -87,35 +125,36 @@ export async function POST(req) {
 
   const client = new Anthropic();
   try {
-    const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 2000,
+    const response = await client.messages.create({
+      model: MODEL,
+      max_tokens: MAX_TOKENS,
+      thinking: { type: "disabled" },
       output_config: { effort: "low" },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       cache_control: { type: "ephemeral" },
       system: SYSTEM,
       messages,
     });
+    const usd = costOf(response.usage);
+    keys.forEach((k) => addSpend(k, usd));
     if (response.stop_reason === "refusal") {
-      return Response.json({ answer: "That's one I'd rather answer in person. Drop me an email at mohamed.elshawaf.1@gmail.com!" });
+      return reply({ answer: "That's one I'd rather answer in person. Drop me an email at mohamed.elshawaf.1@gmail.com!" });
     }
     const answer = response.content
       .filter((b) => b.type === "text")
       .map((b) => b.text)
       .join("")
       .trim();
-    if (!answer) return Response.json({ error: "empty_answer" }, { status: 502 });
-    return Response.json({ answer });
+    if (!answer) return reply({ error: "empty_answer" }, 502);
+    return reply({ answer });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) {
-      return Response.json({ error: "busy" }, { status: 429 });
+      return reply({ error: "busy" }, 429);
     }
     if (error instanceof Anthropic.APIError) {
       console.error("ask: API error", error.status, error.message);
-      return Response.json({ error: "upstream" }, { status: 502 });
+      return reply({ error: "upstream" }, 502);
     }
     console.error("ask: failed", error);
-    return Response.json({ error: "failed" }, { status: 500 });
+    return reply({ error: "failed" }, 500);
   }
 }
