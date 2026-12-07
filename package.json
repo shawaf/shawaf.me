@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@aws-sdk/credential-providers": "latest",
     "@mongodb-js/zstd": "latest",
     "@neondatabase/serverless": "^0.10.4",
