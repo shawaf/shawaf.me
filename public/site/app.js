@@ -3,7 +3,7 @@ import { I, IMG } from './icons.js';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const icon = k => IMG[k] ? `<img src="${IMG[k]}" alt="" width="54" height="54" loading="lazy">` : `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${I[k][0]}"/>${I[k][1]}</svg>`;
 
-$('#res').innerHTML = [['3+', 'Continents with hospitals and research partners on the Oncoustics platform'], ['10M+', 'Downloads of Abshar, where I was a core contributor'], ['100K+', 'Downloads of Shahry, a buy now, pay later app I helped build as a senior engineer'], ['7', 'Production apps shipped from architecture to launch for government and enterprise clients in the Gulf']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('#res').innerHTML = [['3+', 'Continents with hospitals and research partners on the Oncoustics platform'], ['10M+', 'Downloads of apps I was a core contributor to'], ['100K+', 'Downloads of financial apps I helped build as a senior engineer'], ['7', 'Production apps shipped from architecture to launch for government and enterprise clients in the Gulf']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 
 /* l leadership, m mobile, b backend and cloud, a AI and health */
 const F = [['', 'Everything'], ['l', 'Leadership'], ['m', 'Mobile'], ['b', 'Backend and cloud'], ['a', 'AI and healthcare']];
