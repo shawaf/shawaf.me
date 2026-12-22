@@ -7,7 +7,8 @@ const __dirname = dirname(__filename);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     async rewrites() {
-        return { beforeFiles: [{ source: '/', destination: '/home.html' }] };
+        // The previous chat-style home page is still at /home.html
+        return { beforeFiles: [{ source: '/', destination: '/deep.html' }] };
     },
     webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
         config.resolve.alias['@'] = resolve(__dirname);
