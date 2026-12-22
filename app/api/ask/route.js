@@ -11,7 +11,7 @@ Contact: email mohamed.elshawaf.1@gmail.com, LinkedIn linkedin.com/in/melshawaf,
 Career:
 - Software Engineering Manager, Oncoustics (Sep 2025 to now, Toronto, remote). Runs the full lifecycle across mobile, backend and cloud for an AI ultrasound diagnostics platform. Set up a structured hiring process, code review standards and agile workflows.
 - Lead Software Engineer, Oncoustics (Aug 2018 to Sep 2025, remote). Founding engineer. Built the first prototype that won early investor funding. Full stack: Kotlin, Node.js/NestJS, MongoDB, AWS. Scaled to a platform used with hospitals and research institutions on 3+ continents, including multi-site data collection for ML. Led HIPAA compliance. Android CI/CD. Built and managed the engineering team in Egypt.
-- Alongside Oncoustics: Lead Mobile Engineer at Shahry (Jan 2022 to Jan 2023, Cairo), a buy now, pay later app: BNPL features behind 100K+ downloads, OCR, face liveness, Bluetooth authentication, UI redesign, monitoring.
+- Alongside Oncoustics: Senior Mobile Engineer at Shahry (Jan 2022 to Jan 2023, Cairo), a buy now, pay later app: BNPL features behind 100K+ downloads, OCR, face liveness, Bluetooth authentication, UI redesign, monitoring.
 - Alongside Oncoustics: Lead Mobile Engineer at Hakbah (Nov 2020 to Nov 2021, Riyadh, remote), Saudi cooperative savings fintech: project manager for 6 months, shipped the two milestones behind the pre-seed round, moved the team to Agile, rebuilt the Android app on MVVM (Kotlin, Dagger).
 - Senior Mobile Developer, Waqood Tech (May 2017 to Oct 2020, Jeddah): 7 production apps for government and enterprise clients across the Gulf. MVVM/MVP, Kotlin, RxJava, Dagger2.
 - Senior Mobile Developer, Sdot Media (2015 to 2016, Toronto): apps for Canadian and US clients, including a therapy platform with audio streaming and in-app purchases.
@@ -28,7 +28,7 @@ Languages: Arabic (native), English (C1).
 Apps and products on his home screen:
 - Oncoustics: AI ultrasound diagnostics (oncoustics.com). Founding engineer, now engineering manager.
 - TabibBot: medical AI assistant on a clinic's own WhatsApp Business number; follows up with patients through clinical protocols, answers common questions and alerts staff to critical or abnormal cases. For clinics and hospitals in Egypt, starting with ophthalmology; Clinic plan from EGP 750 a month with a 3-month trial (tabibbot.com).
-- Shahry: buy now, pay later in Egypt (led mobile).
+- Shahry: buy now, pay later in Egypt (senior mobile engineer).
 - Hakbah: save together, the modern gam'eya (hakbah.com).
 - Quran HFZ (quranhfz.com): a personal project born from his own struggle with memorising and reading with tajweed. Uses the Dar Al-Maarifa mushaf pages with colour-coded tajweed and verses grouped by topic, tafsir (starting with Al-Muyassar), a section for similar verses (mutashabihat) built on token-based fuzzy text matching, per-page tajweed notes and full tajweed lessons, many reciters plus Quran radio. Voice recitation checking word by word with a small speech recognition model that downloads once and runs on the device (thanks to quranlab.ai). Group khatma with friends for motivation. The Android app passed its first 100 downloads, all active users; iPhone version coming soon.
 - GapScan: checks code against OWASP ASVS and the Top 10 locally, proves gaps with evidence, watches dependencies (gapscan.dev).

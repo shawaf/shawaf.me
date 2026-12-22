@@ -1,0 +1,29 @@
+/* everything the profile and the game say about products, writing and leadership */
+export const APPS = [
+  {"k":"onx","n":"Oncoustics","t":"AI-powered ultrasound diagnostics","u":"https://oncoustics.com","m":["Founding engineer · now engineering manager","Mobile · backend · cloud · ML data"],"d":"I architected the first prototype that won early investor funding, then scaled it into a platform deployed with hospitals across 3+ continents, led the HIPAA work, and built the engineering team in Egypt."},
+  {"k":"minds","n":"01Minds","t":"Real problems. Creative software.","u":"https://01minds.com","m":["Founder","Product studio"],"d":"My product studio. AqarCube, Rasseeny and GapScan are built under 01Minds: we take real problems people face every day and turn them into creative, useful software for people everywhere."},
+  {"k":"tabib","n":"TabibBot","t":"Handle more patients with less effort","u":"https://tabibbot.com","m":["WhatsApp Business","Android · iPhone","Ophthalmology first"],"d":"A medical AI assistant that lives on the clinic's own WhatsApp number. It follows up with patients and answers their questions through structured clinical protocols, and alerts the doctor when a case needs them."},
+  {"k":"shahry","n":"Shahry","t":"Buy now, pay later in Egypt","m":["Senior mobile engineer · 2022 to 2023","Android · iPhone","100K+ downloads"],"d":"A BNPL card and wallet. As a senior engineer I built BNPL features that helped it pass 100K downloads, OCR ID scanning, face liveness and Bluetooth authentication for faster onboarding, and a full UI redesign."},
+  {"k":"hakbah","n":"Hakbah","t":"Save together, the modern gam'eya","u":"https://hakbah.com","m":["Lead mobile engineer · 2020 to 2021","Saudi fintech"],"d":"A cooperative savings platform in Saudi Arabia. I rebuilt the Android app from scratch on MVVM and served as project manager for six months, shipping the two milestones that secured the pre-seed round."},
+  {"k":"quran","n":"Quran HFZ","t":"Memorise the Quran with tajweed","u":"https://quranhfz.com","L":[["App Store","https://apps.apple.com/us/app/quran-hfz-mushaf-memorize/id6842551759"],["Google Play","https://play.google.com/store/apps/details?id=com.quranhfz.app"]],"m":["Web · iPhone · Android","Arabic"],"d":"Read the Uthmani mushaf with colour-coded tajweed, tafsir and repetition tools made for memorising."},
+  {"k":"gap","n":"GapScan","t":"Find the security gaps in your code","u":"https://gapscan.dev","m":["Open source","macOS · CLI · GitHub Action · VS Code · MCP"],"d":"Checks code against OWASP ASVS and the Top 10 on your own machine, proves every gap with evidence, and watches dependencies for new vulnerabilities."},
+  {"k":"safe","n":"Safe Scanner","t":"Check a link before you open it","L":[["App Store","https://apps.apple.com/us/app/safe-scanner-qr-link-check/id6843303484"],["Google Play","https://play.google.com/store/apps/details?id=me.shawaf.safety_scanner"]],"m":["Android","iPhone"],"d":"Scans QR codes and barcodes, then inspects every link for danger before it opens."},
+  {"k":"aqar","n":"AqarCube","t":"The showroom and the sales office in one cube","u":"https://aqarcube.com","m":["Web · iOS · Android","Egypt"],"d":"Real estate developers sell from a live 3D masterplan with pricing, 30-minute unit holds, bookings, payments, a broker network and ERP in one system."},
+  {"k":"rass","n":"Rasseeny","t":"Your child's academic advisor","u":"https://rasseeny.com","m":["Web","Arabic and English"],"d":"Parents in Egypt tell an AI advisor their budget and area, and get schools and curricula that actually fit."},
+  {"k":"lab","n":"Lab2Space","t":"Experiment in your lab. Launch to space.","u":"https://lab2space.com","m":["Web"],"d":"Builders share projects as public missions that move from idea to launch, gather feedback and find the collaborators they are missing."},
+  {"k":"speak","n":"SpeakSure","t":"Speak with confidence","u":"https://speaksure.app","m":["Android · Web","Arabic speakers first"],"d":"A voice-first AI English tutor that hears what you actually said, corrects pronunciation and grammar in real time, and moves you up the CEFR levels."},
+  {"k":"tiller","n":"TillerDeck","t":"Every project you build with AI, on one deck","m":["Desktop · macOS, Windows, Linux","Claude Code · Codex","Waitlist open"],"d":"Agent apps run your agents. TillerDeck runs your projects: what changed since you last looked, what to do next, and the right agent, account and skills to do it. Each thread gets its own git worktree and keeps running after you close the window."},
+  {"k":"fg","n":"FinancialGuru","t":"Know what's left before the month does","u":"https://financialguru-web.vercel.app","m":["iPhone","Arabic and English"],"d":"An AI money app for Egypt that reads receipts, bank SMS and voice notes, then tells you what is safe to spend until payday."}
+];
+export const READS = [
+  ["How AI learned to see, draw and hear","Jul 2026","https://medium.com/@mohamedelshawaf/genai-part4-beyond-words-how-ai-learned-to-see-draw-hear-and-use-every-sense-at-once-8e40a2c7c7db"],
+  ["Scaling smarter, not bigger","Jul 2026","https://medium.com/@mohamedelshawaf/genai-part3-scaling-smarter-not-bigger-how-modern-llms-got-so-capable-without-bankrupting-c3588131e68e"],
+  ["Automation will force you to understand your system","Jan 2026","https://medium.com/@mohamedelshawaf/automation-will-force-you-to-understand-your-system-whether-you-want-to-or-not-0331d977912d"]
+];
+export const LAMPS = [
+  [["Hire carefully","I set up structured hiring at Oncoustics and built our team in Egypt."]],
+  [["Make quality a habit","Code review, CI/CD, and monitoring that sees it before users do."]],
+  [["Own the outcome","When Hakbah needed a project manager, I became one for six months."]],
+  [["Take compliance seriously","Leading HIPAA opened hospital doors on three continents."]]
+];
+export const EMAIL = "mohamed.elshawaf.1@gmail.com";
